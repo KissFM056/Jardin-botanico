@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iryune's Garden | Artista Botánico</title>
+    <title>Stefani Georgieva Georgieva | Artista Visual</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Pro:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
@@ -31,122 +31,117 @@
             backdrop-filter: blur(10px);
             z-index: 100;
             border-bottom: 1px solid rgba(27, 48, 34, 0.1);
-            display: flex; justify-content: center; padding: 20px 0;
+            display: flex; justify-content: center; padding: 15px 0;
         }
-        nav a {
-            font-family: 'Cinzel', serif;
-            text-decoration: none; color: var(--verde-bosque);
-            margin: 0 20px; font-size: 0.8rem; letter-spacing: 2px;
-        }
+        nav a { font-family: 'Cinzel', serif; text-decoration: none; color: var(--verde-bosque); margin: 0 15px; font-size: 0.75rem; letter-spacing: 2px; }
 
-        #biografia { display: flex; flex-direction: row; min-height: 100vh; }
-        .bio-image-side { width: 50%; background-color: var(--marco); }
-        .bio-image-side img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
-        .bio-text-side { width: 50%; padding: 80px 50px; display: flex; flex-direction: column; justify-content: center; }
+        /* --- SECCIÓN BIOGRAFÍA (INTACTA) --- */
+        #biografia { display: flex; flex-direction: row; min-height: 80vh; padding-top: 60px; }
+        .bio-image-side { width: 35%; background-color: var(--marco); max-height: 85vh; }
+        .bio-image-side img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+        .bio-text-side { width: 65%; padding: 40px 50px; display: flex; flex-direction: column; justify-content: center; line-height: 1.5; }
+        .bio-origin { font-family: 'Cinzel', serif; color: var(--dorado); font-size: 0.8rem; margin-bottom: 5px; }
+        h2 { font-size: 2.2rem; margin: 0 0 15px 0; font-family: 'Cinzel', serif; color: var(--verde-bosque); }
+        .bio-content p { margin-bottom: 15px; font-size: 1rem; text-align: justify; }
 
-        /* --- GALERÍA CORREGIDA --- */
-        #galeria { flex-direction: column; padding: 100px 0; background: rgba(27, 48, 34, 0.02); }
-        
+        /* --- SECCIÓN COLECCIÓN (INTACTA) --- */
+        #galeria { flex-direction: column; padding: 60px 0; background: rgba(27, 48, 34, 0.02); text-align: center; }
         .gallery-scene {
             position: relative; display: flex; align-items: center; justify-content: center;
-            height: 750px; perspective: 1800px; width: 100%;
+            height: 600px; perspective: 1800px; width: 100%;
         }
-
         .art-card {
-            position: absolute;
-            background: var(--marco);
-            padding: 15px;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Efecto elástico suave */
-            left: 50%; top: 50%;
-            /* Forzamos que el punto de pivote sea el centro */
-            transform-origin: center center;
-            pointer-events: none;
+            position: absolute; background: var(--marco); padding: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); display: flex;
+            align-items: center; justify-content: center;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            left: 50%; top: 40%; transform-origin: center center;
         }
-
-        .art-card img {
-            display: block;
-            max-width: 500px;
-            max-height: 500px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            background: #fff;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        .art-card img { display: block; max-width: 350px; max-height: 350px; width: auto; height: auto; object-fit: contain; background: #fff; }
+        .serie-indicator {
+            position: absolute; top: -8px; right: -8px;
+            background: var(--dorado); color: var(--verde-bosque);
+            font-family: 'Cinzel'; font-size: 0.5rem; font-weight: bold;
+            padding: 4px 8px; border: 1px solid var(--verde-bosque);
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2); z-index: 5;
         }
-
         .art-info {
-            position: absolute;
-            bottom: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--verde-bosque);
-            color: var(--dorado);
-            padding: 10px 25px;
-            font-family: 'Cinzel', serif;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            opacity: 0;
-            transition: 0.5s;
-            border: 1px solid var(--dorado);
+            position: absolute; bottom: -110px; left: 50%; transform: translateX(-50%);
+            background: var(--verde-bosque); color: var(--dorado); padding: 12px 20px;
+            font-family: 'Crimson Pro', serif; text-align: center;
+            opacity: 0; transition: 0.4s; border: 1px solid var(--dorado);
+            min-width: 240px; pointer-events: none;
         }
-
-        /* --- TRANSFORMACIONES SIN ESTIRAMIENTO --- */
-        
-        /* ACTIVA (CENTRO) */
-        .art-card.active { 
-            z-index: 10; 
-            transform: translate(-50%, -50%) translate3d(0, 0, 250px) scale(1); 
-            opacity: 1; 
-            pointer-events: auto;
-        }
-        .art-card.active .art-info { opacity: 1; bottom: -50px; }
-
-        /* PREV (IZQUIERDA - MÁS CERCA) */
-        .art-card.prev { 
-            z-index: 5; 
-            /* Reducimos el desplazamiento X de 500 a 380 */
-            transform: translate(-50%, -50%) translate3d(-380px, 0, -300px) scale(0.7) rotateY(25deg); 
-            opacity: 0.4; 
-        }
-
-        /* NEXT (DERECHA - MÁS CERCA) */
-        .art-card.next { 
-            z-index: 5; 
-            /* Reducimos el desplazamiento X de 500 a 380 */
-            transform: translate(-50%, -50%) translate3d(380px, 0, -300px) scale(0.7) rotateY(-25deg); 
-            opacity: 0.4; 
-        }
-
-        .art-card.hidden { 
-            opacity: 0; 
-            z-index: 0; 
-            transform: translate(-50%, -50%) translate3d(0, 0, -600px) scale(0.1); 
-        }
-
+        .art-info strong { display: block; font-family: 'Cinzel', serif; font-size: 0.85rem; margin-bottom: 5px; letter-spacing: 1px; color: #fff; }
+        .art-info span { display: block; font-size: 0.75rem; line-height: 1.4; font-style: italic; }
+        .art-card.active { z-index: 10; transform: translate(-50%, -50%) translate3d(0, 0, 150px); opacity: 1; }
+        .art-card.active .art-info { opacity: 1; bottom: -120px; }
+        .art-card.prev { z-index: 5; transform: translate(-50%, -50%) translate3d(-320px, 0, -250px) scale(0.75) rotateY(15deg); opacity: 0.3; }
+        .art-card.next { z-index: 5; transform: translate(-50%, -50%) translate3d(320px, 0, -250px) scale(0.75) rotateY(-15deg); opacity: 0.3; }
+        .art-card.hidden { opacity: 0; z-index: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.1); }
         .nav-btn {
             position: absolute; top: 50%; transform: translateY(-50%);
             background: var(--verde-bosque); color: var(--dorado); border: 1px solid var(--dorado);
-            width: 65px; height: 65px; border-radius: 50%; cursor: pointer; z-index: 100; font-size: 1.8rem;
-            transition: 0.3s ease;
+            width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 80; font-size: 1rem;
         }
-        .nav-btn:hover { background: var(--dorado); color: var(--verde-bosque); scale: 1.1; }
 
-        /* CONTACTO */
-        #enlaces { background-color: var(--verde-bosque); color: var(--bg-crema); padding: 120px 20px; }
-        .contact-two-cols { display: flex; gap: 40px; max-width: 1100px; margin: 0 auto; }
-        .col-artist, .col-gallery { flex: 1; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(197, 160, 89, 0.2); padding: 40px; }
-        .map-container img { width: 100%; height: 200px; object-fit: cover; border: 1px solid var(--dorado); }
+        /* --- SECCIÓN CONTACTO (ACTUALIZADA CON BOTONES) --- */
+        #contacto {
+            background-color: var(--verde-bosque);
+            color: var(--bg-crema);
+            padding: 80px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            border-top: 1px solid var(--dorado);
+        }
+        .col-contacto h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--dorado);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .info-item { margin-bottom: 20px; font-size: 1.05rem; }
+        .info-item strong {
+            display: block;
+            color: var(--dorado);
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        /* Contenedor para alinear texto e icono */
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+        .contact-link:hover { color: var(--dorado); }
+        .contact-link svg { fill: currentColor; width: 18px; height: 18px; }
 
-        @media (max-width: 900px) {
+        .map-container {
+            margin-top: 15px;
+            border: 1px solid var(--dorado);
+            padding: 5px;
+            transition: transform 0.3s ease;
+            line-height: 0;
+            background: var(--marco);
+        }
+        .map-container:hover { transform: scale(1.02); }
+        .map-container img { width: 100%; height: auto; opacity: 0.9; }
+        
+        @media (max-width: 768px) {
+            #contacto { grid-template-columns: 1fr; padding: 40px 20px; }
             #biografia { flex-direction: column; }
-            .bio-image-side { width: 100%; height: 350px; }
-            .art-card img { max-width: 70vw; max-height: 40vh; }
-            .art-card.prev { transform: translate(-50%, -50%) translate3d(-180px, 0, -350px) scale(0.5); }
-            .art-card.next { transform: translate(-50%, -50%) translate3d(180px, 0, -350px) scale(0.5); }
+            .bio-image-side, .bio-text-side { width: 100%; }
         }
     </style>
 </head>
@@ -155,64 +150,93 @@
     <nav>
         <a href="#biografia">BIOGRAFÍA</a>
         <a href="#galeria">COLECCIÓN</a>
-        <a href="#enlaces">CONTACTO</a>
+        <a href="#contacto">CONTACTO</a>
     </nav>
 
     <section id="biografia">
         <div class="bio-image-side"><img src="Autorretratocontigre.jpeg"></div>
         <div class="bio-text-side">
-            <h2>Iryune</h2>
-            <p>Exploración botánica a través de la imperfección y el detalle silvestre. Obra creada bajo la luz del Mediterráneo.</p>
+            <div class="bio-origin">Haskovo, Bulgaria, 1999</div>
+            <h2>Stefani Georgieva</h2>
+            <div class="bio-content">
+                <p>Artista visual formada en Producción de Animación (EASD Alcoy), Máster en Diseño de Videojuegos (PrimerFrame) y Grado en Bellas Artes (UPV), donde obtuvo más de cinco matrículas de honor.</p>
+                <p>Desde pequeña ha sido reconocida por su talento, ganando más de veinte concursos infantiles de dibujo y siendo galardonada en 2012 por la Fundación Dimitar Berbatov. Ha participado en exposiciones colectivas como Pintura en gran formato (UPV, 2022), Polinizados (2024) y Bloom Gallery (2025). En 2025 ilustra el cómic <em>Greta y Guille</em> y obtiene el primer premio de Dibujo Fantástico en Gaztegune Sestao.</p>
+                <p>Actualmente desarrolla su emprendimiento artístico y el proyecto editorial <em>Fauna mágica de los jardines valencianos</em>, culminación de su Trabajo Final de Grado, combinando ilustración y narrativa.</p>
+            </div>
         </div>
     </section>
 
     <section id="galeria">
-        <h2>Colección</h2>
+        <h2 style="font-family: 'Cinzel'; letter-spacing: 3px; font-size: 1.8rem;">Colección</h2>
         <div class="gallery-scene">
-            <button class="nav-btn" style="left: 4%;" onclick="move(-1)">❮</button>
+            <button class="nav-btn" style="left: 8%;" onclick="move(-1)">❮</button>
             <div id="cards-wrapper"></div>
-            <button class="nav-btn" style="right: 4%;" onclick="move(1)">❯</button>
+            <button class="nav-btn" style="right: 8%;" onclick="move(1)">❯</button>
         </div>
     </section>
 
-    <section id="enlaces">
-        <div class="contact-two-cols">
-            <div class="col-artist">
-                <h3>Iryune</h3>
-                <p>stefanigeogeo@gmail.com</p>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=stefanigeogeo@gmail.com" target="_blank" style="color:var(--dorado); text-decoration:none; border:1px solid; padding:10px; display:inline-block; margin-top:15px;">REDACTAR GMAIL</a>
+    <section id="contacto">
+        <div class="col-contacto">
+            <h3>Artista</h3>
+            <div class="info-item">
+                <strong>Nombre</strong>
+                Stefani Georgieva Georgieva
             </div>
-            <div class="col-gallery">
-                <h3>Galeria Colls</h3>
-                <p>C/ de la Llanterna, 10, València</p>
-                <a href="https://www.google.com/url?sa=E&source=gmail&q=https://www.google.com/maps/search/?api=1%26query=Galeria+COLLS%26query_place_id=ChIJtXmMLwBPYA0RGSpGu-cFgu0" target="_blank" class="map-container">
-                    <img src="Ubicacion.png" alt="Mapa">
+            <div class="info-item">
+                <strong>Contacto</strong>
+                <a href="https://wa.me/34601441088" class="contact-link" target="_blank">
+                    <span>+34 601 441 088</span>
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 </a>
             </div>
+            <div class="info-item">
+                <strong>Email</strong>
+                <a href="mailto:stefanigeogeo@gmail.com" class="contact-link">
+                    <span>stefanigeogeo@gmail.com</span>
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-contacto">
+            <h3>Galería</h3>
+            <div class="info-item">
+                <strong>Sede</strong>
+                Galería Colls
+            </div>
+            <div class="info-item">
+                <strong>Ubicación</strong>
+                Carrer de la Llanterna, 10, 46001 València
+            </div>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=Calle+de+la+Linterna+10+Valencia" target="_blank" style="text-decoration: none;">
+                <div class="map-container">
+                    <img src="Ubicacion.png" alt="Ver en Google Maps">
+                </div>
+            </a>
         </div>
     </section>
 
     <script>
         const artworks = [
-            { t: "Autorretrato con Tigre", img: "Autorretratocontigre.jpeg" },
-            { t: "Cielo Despejado", img: "cielodespejado.jpeg" },
-            { t: "Crecimiento", img: "Crecimiento.jpeg" },
-            { t: "Cuesta de Ariño", img: "Cuestadeariño.jpeg" },
-            { t: "Flor de la Vida", img: "flordelavida.jpeg" },
-            { t: "Girasoles", img: "Girasoles.jpeg" },
-            { t: "Maduración", img: "maduración.jpeg" },
-            { t: "Me Miras I", img: "memiras1.jpeg" },
-            { t: "Me Miras II", img: "memiras2.jpeg" },
-            { t: "Me Miras III", img: "memiras3.jpeg" },
-            { t: "Nacimiento", img: "Nacimiento.jpeg" },
-            { t: "Nostalgia", img: "nostalgia.jpeg" },
-            { t: "Portal de Godella", img: "portaldegodella.jpeg" },
-            { t: "Port Saplaya en Saturación", img: "Portsaplayaensaturacion.jpeg" },
-            { t: "Puente de Ondara", img: "PuentedeOndara.jpeg" },
-            { t: "Renacimiento", img: "renacimiento.jpeg" },
-            { t: "Rosas Doradas en Crecimiento", img: "rosasdoradasencrecimiento.jpeg" },
-            { t: "Rosas en Crecimiento", img: "rosasencrecimiento.jpeg" },
-            { t: "Te Miro", img: "temiro.jpeg" }
+            { t: "Autoretrato con Tigre", img: "Autorretratocontigre.jpeg", desc: "2022 <br> Óleo sobre tabla <br> 46 x 38 cm <br> Reservado" },
+            { t: "Nacimiento", img: "Nacimiento.jpeg", serieName: "Crecimiento de Agapanto", desc: "2025 <br> Acrílico, Gouache y lápices <br> 30x40 cm <br> 150€<br> Precio de serie completa con descuento" },
+            { t: "Crecimiento", img: "Crecimiento.jpeg", serieName: "Crecimiento de Agapanto", desc: "2025 <br> Acrílico, Gouache y lápices <br> 30x40 cm <br> 150€<br> Precio de serie completa con descuento" },
+            { t: "Maduración", img: "maduración.jpeg", serieName: "Crecimiento de Agapanto", desc: "2025 <br> Acrílico, Gouache y lápices <br> 30x40 cm <br> 150€<br> Precio de serie completa con descuento" },
+            { t: "Flor de la Vida", img: "flordelavida.jpeg", serieName: "Crecimiento de Agapanto", desc: "2025 <br> Acrílico, Gouache y lápices <br> 30x40 cm <br> 150€<br> Precio de serie completa con descuento" },
+            { t: "Nostalgia", img: "nostalgia.jpeg", serieName: "Crecimiento de Agapanto", desc: "2025 <br> Acrílico, Gouache y lápices <br> 30x40 cm <br> 150€<br> Precio de serie completa con descuento" },
+            { t: "Renacimiento", img: "renacimiento.jpeg", serieName: "Crecimiento de Agapanto", desc: "2025 <br> Acrílico, Gouache y lápices <br> 30x40 cm <br> 150€<br> Precio de serie completa con descuento" },
+            { t: "Cuesta de Ariño", img: "Cuestadeariño.jpeg", serieName: "Pueblos de España", desc: "2025 <br> Acrílico sobre lienzo <br> 70 x 50 cm <br> 100€" },
+            { t: "Puerta con Buganvilla", img: "portaldegodella.jpeg", serieName: "Pueblos de España", desc: "2025 <br> Acrílico sobre lienzo <br> 70 x 50 cm <br> 150€" },
+            { t: "Port Saplaya", img: "Portsaplayaensaturacion.jpeg", serieName: "Pueblos de España", desc: "2025 <br> Acrílico sobre lienzo <br> 50 x 60 cm <br> 130€" },
+            { t: "Puente de Ondara", img: "PuentedeOndara.jpeg", serieName: "Pueblos de España", desc: "2025 <br> Acrílico sobre lienzo <br> 60 x 73 cm <br> 180€" },
+            { t: "Me Miras I", img: "memiras1.jpeg", serieName: "Me Miras", desc: "2025 <br> Acrílico y Gouache <br> 30x40 cm <br> Serie: 400€" },
+            { t: "Me Miras II", img: "memiras2.jpeg", serieName: "Me Miras", desc: "2025 <br> Acrílico y Gouache <br> 30x40 cm <br> Serie: 400€" },
+            { t: "Me Miras III", img: "memiras3.jpeg", serieName: "Me Miras", desc: "2025 <br> Acrílico y Gouache <br> 30x40 cm <br> Serie: 400€" },
+            { t: "Rosas doradas", img: "rosasdoradasencrecimiento.jpeg", desc: "2025 <br> Acrílico <br> 50x80 <br> Reservado" },
+            { t: "Cielo despejado", img: "cielodespejado.jpeg", desc: "2025 <br> Acrílico y lápices <br> 100x70 cm <br> 450€" },
+            { t: "Girasoles", img: "Girasoles.jpeg", desc: "2020 <br> Acrílico sobre lienzo <br> 100x65 cm <br> 480€" },
+            { t: "Rosa en crecimiento", img: "rosasencrecimiento.jpeg", desc: "2024 <br> Acrílico sobre lienzo <br> 81x60 cm <br> 250€" }
         ];
 
         let galIndex = 0;
@@ -222,7 +246,8 @@
                 const card = document.createElement('div');
                 card.className = 'art-card hidden';
                 card.id = `card-${i}`;
-                card.innerHTML = `<img src="${art.img}"><div class="art-info">${art.t}</div>`;
+                let tag = art.serieName ? `<div class="serie-indicator">${art.serieName}</div>` : '';
+                card.innerHTML = `${tag}<img src="${art.img}"><div class="art-info"><strong>${art.t}</strong><span>${art.desc}</span></div>`;
                 wrapper.appendChild(card);
             });
             renderGal();
