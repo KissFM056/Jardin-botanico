@@ -43,47 +43,78 @@
         h2 { font-size: 2.2rem; margin: 0 0 15px 0; font-family: 'Cinzel', serif; color: var(--verde-bosque); }
         .bio-content p { margin-bottom: 15px; font-size: 1rem; text-align: justify; }
 
+        /* --- SECCIÓN GALERÍA OPTIMIZADA --- */
         #galeria { flex-direction: column; padding: 60px 0; background: rgba(27, 48, 34, 0.02); text-align: center; }
         .gallery-scene {
             position: relative; display: flex; align-items: center; justify-content: center;
-            height: 600px; perspective: 1800px; width: 100%;
+            height: 700px; /* Aumentado para dar aire al texto */
+            perspective: 2000px; width: 100%;
+            overflow: hidden;
         }
         .art-card {
             position: absolute; background: var(--marco); padding: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4); display: flex;
-            align-items: center; justify-content: center;
-            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-            left: 50%; top: 40%; transform: translate(-50%, -50%); transform-origin: center center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5); 
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            left: 50%; 
+            top: 35%; /* Subimos la obra para dejar espacio abajo */
+            transform: translate(-50%, -50%);
         }
-        .art-card img { display: block; max-width: 350px; max-height: 350px; width: auto; height: auto; object-fit: contain; background: #fff; }
-        .serie-indicator {
-            position: absolute; top: -8px; right: -8px;
-            background: var(--dorado); color: var(--verde-bosque);
-            font-family: 'Cinzel'; font-size: 0.5rem; font-weight: bold;
-            padding: 4px 8px; border: 1px solid var(--verde-bosque);
-            box-shadow: 2px 2px 8px rgba(0,0,0,0.2); z-index: 5;
-        }
-        .art-info {
-            position: absolute; bottom: -110px; left: 50%; transform: translateX(-50%);
-            background: var(--verde-bosque); color: var(--dorado); padding: 12px 20px;
-            font-family: 'Crimson Pro', serif; text-align: center;
-            opacity: 0; transition: 0.4s; border: 1px solid var(--dorado);
-            min-width: 240px; pointer-events: none;
-        }
-        .art-info strong { display: block; font-family: 'Cinzel', serif; font-size: 0.85rem; margin-bottom: 5px; letter-spacing: 1px; color: #fff; }
-        .art-info span { display: block; font-size: 0.75rem; line-height: 1.4; font-style: italic; }
+        .art-card img { display: block; max-width: 380px; max-height: 380px; width: auto; height: auto; object-fit: contain; background: #fff; }
         
-        .art-card.active { z-index: 10; transform: translate(-50%, -50%) translate3d(0, 0, 150px); opacity: 1; }
-        .art-card.active .art-info { opacity: 1; bottom: -120px; }
-        .art-card.prev { z-index: 5; transform: translate(-50%, -50%) translate3d(-320px, 0, -250px) scale(0.75) rotateY(15deg); opacity: 0.3; }
-        .art-card.next { z-index: 5; transform: translate(-50%, -50%) translate3d(320px, 0, -250px) scale(0.75) rotateY(-15deg); opacity: 0.3; }
-        .art-card.hidden { opacity: 0; z-index: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.1); }
+        .serie-indicator {
+            position: absolute; top: -10px; right: -10px;
+            background: var(--dorado); color: var(--verde-bosque);
+            font-family: 'Cinzel'; font-size: 0.55rem; font-weight: bold;
+            padding: 5px 10px; border: 1px solid var(--verde-bosque);
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 15;
+        }
+
+        /* Cuadro de texto centrado y sin solapamiento */
+        .art-info {
+            position: absolute; 
+            top: 100%; /* Empieza justo donde acaba la imagen */
+            left: 50%; 
+            transform: translateX(-50%);
+            margin-top: 30px; /* Separación fija para no solapar */
+            background: var(--verde-bosque); 
+            color: var(--dorado); 
+            padding: 20px;
+            font-family: 'Crimson Pro', serif; 
+            text-align: center;
+            opacity: 0; 
+            transition: 0.5s ease-in-out; 
+            border: 1px solid var(--dorado);
+            min-width: 280px; 
+            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .art-info strong { 
+            display: block; 
+            font-family: 'Cinzel', serif; 
+            font-size: 0.9rem; 
+            margin-bottom: 8px; 
+            letter-spacing: 1.5px; 
+            color: #fff; 
+        }
+        .art-info span { display: block; font-size: 0.8rem; line-height: 1.5; font-style: italic; }
+        
+        /* Estados de la galería */
+        .art-card.active { z-index: 100; opacity: 1; transform: translate(-50%, -50%) translate3d(0, 0, 200px); }
+        .art-card.active .art-info { opacity: 1; transform: translateX(-50%) translateY(0); }
+        
+        .art-card.prev { z-index: 50; transform: translate(-50%, -50%) translate3d(-350px, 0, -300px) rotateY(20deg); opacity: 0.2; }
+        .art-card.next { z-index: 50; transform: translate(-50%, -50%) translate3d(350px, 0, -300px) rotateY(-20deg); opacity: 0.2; }
+        .art-card.hidden { opacity: 0; z-index: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.5) translate3d(0,0,-500px); }
         
         .nav-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
+            position: absolute; top: 40%; transform: translateY(-50%);
             background: var(--verde-bosque); color: var(--dorado); border: 1px solid var(--dorado);
-            width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 80; font-size: 1rem;
+            width: 50px; height: 50px; border-radius: 50%; cursor: pointer; z-index: 200; font-size: 1.2rem;
+            transition: 0.3s;
         }
+        .nav-btn:hover { background: var(--dorado); color: var(--verde-bosque); }
 
         #contacto {
             background-color: var(--verde-bosque);
@@ -125,12 +156,8 @@
         .contact-link svg { fill: currentColor; width: 18px; height: 18px; }
 
         .map-container {
-            margin-top: 15px;
-            border: 1px solid var(--dorado);
-            padding: 5px;
-            transition: transform 0.3s ease;
-            line-height: 0;
-            background: var(--marco);
+            margin-top: 15px; border: 1px solid var(--dorado); padding: 5px;
+            transition: transform 0.3s ease; line-height: 0; background: var(--marco);
         }
         .map-container:hover { transform: scale(1.02); }
         .map-container img { width: 100%; height: auto; opacity: 0.9; }
@@ -138,19 +165,14 @@
         @media (max-width: 768px) {
             #biografia { flex-direction: column; text-align: center; padding-top: 80px; }
             .bio-image-side { width: 100%; height: 350px; }
-            .bio-text-side { width: 100%; padding: 30px 20px; box-sizing: border-box; }
-            .bio-content p { text-align: center; }
-            h2 { font-size: 1.8rem; }
-            .gallery-scene { height: 550px; margin-bottom: 40px; }
-            .art-card img { max-width: 260px; max-height: 260px; }
-            .art-card.active .art-info { bottom: -140px; } 
-            .nav-btn { top: auto; bottom: -30px; } 
-            .nav-btn:first-of-type { left: 25% !important; }
-            .nav-btn:last-of-type { right: 25% !important; }
+            .bio-text-side { width: 100%; padding: 30px 20px; }
+            .gallery-scene { height: 650px; }
+            .art-card img { max-width: 280px; max-height: 280px; }
+            .nav-btn { top: auto; bottom: 20px; } 
+            .nav-btn:first-of-type { left: 20% !important; }
+            .nav-btn:last-of-type { right: 20% !important; }
             #contacto { grid-template-columns: 1fr; padding: 40px 20px; text-align: center; }
-            .col-contacto h3 { display: block; margin: 0 auto 20px auto; }
             .contact-link { justify-content: center; }
-            .map-container { max-width: 300px; margin: 15px auto 0 auto; }
         }
     </style>
 </head>
@@ -176,11 +198,11 @@
     </section>
 
     <section id="galeria">
-        <h2 style="font-family: 'Cinzel'; letter-spacing: 3px; font-size: 1.8rem;">Catálogo</h2>
+        <h2 style="font-family: 'Cinzel'; letter-spacing: 3px; font-size: 1.8rem; margin-bottom: 40px;">Catálogo</h2>
         <div class="gallery-scene">
-            <button class="nav-btn" style="left: 8%;" onclick="move(-1)">❮</button>
+            <button class="nav-btn" style="left: 5%;" onclick="move(-1)">❮</button>
             <div id="cards-wrapper"></div>
-            <button class="nav-btn" style="right: 8%;" onclick="move(1)">❯</button>
+            <button class="nav-btn" style="right: 5%;" onclick="move(1)">❯</button>
         </div>
     </section>
 
@@ -218,7 +240,7 @@
                 Carrer de la Llanterna, 10, 46001 València
             </div>
             
-            <a href="https://www.google.com/maps/search/?api=1&query=Galeria+Colls+Valencia+Llanterna+10" target="_blank" style="text-decoration: none;">
+            <a href="https://maps.google.com/?q=Carrer+de+la+Llanterna,+10,+46001+València" target="_blank" style="text-decoration: none;">
                 <div class="map-container">
                     <img src="Ubicacion.png" alt="Ver en Google Maps">
                 </div>
@@ -247,7 +269,6 @@
             { t: "Cielo despejado", img: "cielodespejado.jpeg", desc: "2025 <br> Acrílico <br> 100x70 cm <br> 450€" },
             { t: "Girasoles", img: "Girasoles.jpeg", desc: "2020 <br> Acrílico <br> 100x65 cm <br> 480€" },
             { t: "Rosa en crecimiento", img: "rosasencrecimiento.jpeg", desc: "2024 <br> Acrílico <br> 81x60 cm <br> 400€" }
-            
         ];
 
         let galIndex = 0;
@@ -257,7 +278,17 @@
                 const card = document.createElement('div');
                 card.id = `card-${i}`;
                 let tag = art.serieName ? `<div class="serie-indicator">${art.serieName}</div>` : '';
-                card.innerHTML = `${tag}<img src="${art.img}"><div class="art-info"><strong>${art.t}</strong><span>${art.desc}</span></div>`;
+                
+                // Numeración automática (01, 02...)
+                const num = (i + 1).toString().padStart(2, '0');
+
+                card.innerHTML = `
+                    ${tag}
+                    <img src="${art.img}" alt="${art.t}">
+                    <div class="art-info">
+                        <strong>${num}. ${art.t}</strong>
+                        <span>${art.desc}</span>
+                    </div>`;
                 wrapper.appendChild(card);
             });
             renderGal();
@@ -281,8 +312,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
