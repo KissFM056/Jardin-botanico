@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iryune's Garden | Artista Botánico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Pro:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --bg-crema: #f2ecd9;
+            --verde-bosque: #1b3022;
+            --dorado: #c5a059;
+            --texto: #2d1e12;
+            --marco: #3d2b1f;
+        }
+
+        body, html { 
+            margin: 0; padding: 0;
+            background-color: var(--bg-crema);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            font-family: 'Crimson Pro', serif;
+            color: var(--texto);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(242, 236, 217, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(27, 48, 34, 0.1);
+            display: flex; justify-content: center; padding: 20px 0;
+        }
+        nav a {
+            font-family: 'Cinzel', serif;
+            text-decoration: none; color: var(--verde-bosque);
+            margin: 0 20px; font-size: 0.8rem; letter-spacing: 2px;
+        }
+
+        #biografia { display: flex; flex-direction: row; min-height: 100vh; }
+        .bio-image-side { width: 50%; background-color: var(--marco); }
+        .bio-image-side img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+        .bio-text-side { width: 50%; padding: 80px 50px; display: flex; flex-direction: column; justify-content: center; }
+
+        /* --- GALERÍA CORREGIDA --- */
+        #galeria { flex-direction: column; padding: 100px 0; background: rgba(27, 48, 34, 0.02); }
+        
+        .gallery-scene {
+            position: relative; display: flex; align-items: center; justify-content: center;
+            height: 750px; perspective: 1800px; width: 100%;
+        }
+
+        .art-card {
+            position: absolute;
+            background: var(--marco);
+            padding: 15px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Efecto elástico suave */
+            left: 50%; top: 50%;
+            /* Forzamos que el punto de pivote sea el centro */
+            transform-origin: center center;
+            pointer-events: none;
+        }
+
+        .art-card img {
+            display: block;
+            max-width: 500px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background: #fff;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .art-info {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--verde-bosque);
+            color: var(--dorado);
+            padding: 10px 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: 0.5s;
+            border: 1px solid var(--dorado);
+        }
+
+        /* --- TRANSFORMACIONES SIN ESTIRAMIENTO --- */
+        
+        /* ACTIVA (CENTRO) */
+        .art-card.active { 
+            z-index: 10; 
+            transform: translate(-50%, -50%) translate3d(0, 0, 250px) scale(1); 
+            opacity: 1; 
+            pointer-events: auto;
+        }
+        .art-card.active .art-info { opacity: 1; bottom: -50px; }
+
+        /* PREV (IZQUIERDA - MÁS CERCA) */
+        .art-card.prev { 
+            z-index: 5; 
+            /* Reducimos el desplazamiento X de 500 a 380 */
+            transform: translate(-50%, -50%) translate3d(-380px, 0, -300px) scale(0.7) rotateY(25deg); 
+            opacity: 0.4; 
+        }
+
+        /* NEXT (DERECHA - MÁS CERCA) */
+        .art-card.next { 
+            z-index: 5; 
+            /* Reducimos el desplazamiento X de 500 a 380 */
+            transform: translate(-50%, -50%) translate3d(380px, 0, -300px) scale(0.7) rotateY(-25deg); 
+            opacity: 0.4; 
+        }
+
+        .art-card.hidden { 
+            opacity: 0; 
+            z-index: 0; 
+            transform: translate(-50%, -50%) translate3d(0, 0, -600px) scale(0.1); 
+        }
+
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: var(--verde-bosque); color: var(--dorado); border: 1px solid var(--dorado);
+            width: 65px; height: 65px; border-radius: 50%; cursor: pointer; z-index: 100; font-size: 1.8rem;
+            transition: 0.3s ease;
+        }
+        .nav-btn:hover { background: var(--dorado); color: var(--verde-bosque); scale: 1.1; }
+
+        /* CONTACTO */
+        #enlaces { background-color: var(--verde-bosque); color: var(--bg-crema); padding: 120px 20px; }
+        .contact-two-cols { display: flex; gap: 40px; max-width: 1100px; margin: 0 auto; }
+        .col-artist, .col-gallery { flex: 1; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(197, 160, 89, 0.2); padding: 40px; }
+        .map-container img { width: 100%; height: 200px; object-fit: cover; border: 1px solid var(--dorado); }
+
+        @media (max-width: 900px) {
+            #biografia { flex-direction: column; }
+            .bio-image-side { width: 100%; height: 350px; }
+            .art-card img { max-width: 70vw; max-height: 40vh; }
+            .art-card.prev { transform: translate(-50%, -50%) translate3d(-180px, 0, -350px) scale(0.5); }
+            .art-card.next { transform: translate(-50%, -50%) translate3d(180px, 0, -350px) scale(0.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#biografia">BIOGRAFÍA</a>
+        <a href="#galeria">COLECCIÓN</a>
+        <a href="#enlaces">CONTACTO</a>
+    </nav>
+
+    <section id="biografia">
+        <div class="bio-image-side"><img src="Autorretratocontigre.jpeg"></div>
+        <div class="bio-text-side">
+            <h2>Iryune</h2>
+            <p>Exploración botánica a través de la imperfección y el detalle silvestre. Obra creada bajo la luz del Mediterráneo.</p>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2>Colección</h2>
+        <div class="gallery-scene">
+            <button class="nav-btn" style="left: 4%;" onclick="move(-1)">❮</button>
+            <div id="cards-wrapper"></div>
+            <button class="nav-btn" style="right: 4%;" onclick="move(1)">❯</button>
+        </div>
+    </section>
+
+    <section id="enlaces">
+        <div class="contact-two-cols">
+            <div class="col-artist">
+                <h3>Iryune</h3>
+                <p>stefanigeogeo@gmail.com</p>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=stefanigeogeo@gmail.com" target="_blank" style="color:var(--dorado); text-decoration:none; border:1px solid; padding:10px; display:inline-block; margin-top:15px;">REDACTAR GMAIL</a>
+            </div>
+            <div class="col-gallery">
+                <h3>Galeria Colls</h3>
+                <p>C/ de la Llanterna, 10, València</p>
+                <a href="https://www.google.com/url?sa=E&source=gmail&q=https://www.google.com/maps/search/?api=1%26query=Galeria+COLLS%26query_place_id=ChIJtXmMLwBPYA0RGSpGu-cFgu0" target="_blank" class="map-container">
+                    <img src="Ubicacion.png" alt="Mapa">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const artworks = [
+            { t: "Autorretrato con Tigre", img: "Autorretratocontigre.jpeg" },
+            { t: "Cielo Despejado", img: "cielodespejado.jpeg" },
+            { t: "Crecimiento", img: "Crecimiento.jpeg" },
+            { t: "Cuesta de Ariño", img: "Cuestadeariño.jpeg" },
+            { t: "Flor de la Vida", img: "flordelavida.jpeg" },
+            { t: "Girasoles", img: "Girasoles.jpeg" },
+            { t: "Maduración", img: "maduración.jpeg" },
+            { t: "Me Miras I", img: "memiras1.jpeg" },
+            { t: "Me Miras II", img: "memiras2.jpeg" },
+            { t: "Me Miras III", img: "memiras3.jpeg" },
+            { t: "Nacimiento", img: "Nacimiento.jpeg" },
+            { t: "Nostalgia", img: "nostalgia.jpeg" },
+            { t: "Portal de Godella", img: "portaldegodella.jpeg" },
+            { t: "Port Saplaya en Saturación", img: "Portsaplayaensaturacion.jpeg" },
+            { t: "Puente de Ondara", img: "PuentedeOndara.jpeg" },
+            { t: "Renacimiento", img: "renacimiento.jpeg" },
+            { t: "Rosas Doradas en Crecimiento", img: "rosasdoradasencrecimiento.jpeg" },
+            { t: "Rosas en Crecimiento", img: "rosasencrecimiento.jpeg" },
+            { t: "Te Miro", img: "temiro.jpeg" }
+        ];
+
+        let galIndex = 0;
+        function initGallery() {
+            const wrapper = document.getElementById('cards-wrapper');
+            artworks.forEach((art, i) => {
+                const card = document.createElement('div');
+                card.className = 'art-card hidden';
+                card.id = `card-${i}`;
+                card.innerHTML = `<img src="${art.img}"><div class="art-info">${art.t}</div>`;
+                wrapper.appendChild(card);
+            });
+            renderGal();
+        }
+
+        function renderGal() {
+            const total = artworks.length;
+            artworks.forEach((_, i) => {
+                const card = document.getElementById(`card-${i}`);
+                if (i === galIndex) card.className = 'art-card active';
+                else if (i === (galIndex - 1 + total) % total) card.className = 'art-card prev';
+                else if (i === (galIndex + 1) % total) card.className = 'art-card next';
+                else card.className = 'art-card hidden';
+            });
+        }
+
+        function move(step) { galIndex = (galIndex + step + artworks.length) % artworks.length; renderGal(); }
+        window.onload = initGallery;
+    </script>
+</body>
+</html>
