@@ -136,32 +136,30 @@
         .map-container:hover { transform: scale(1.02); }
         .map-container img { width: 100%; height: auto; opacity: 0.9; }
 
-        /* --- AJUSTES PARA MÓVIL (CENTRADO) --- */
-        /* --- AJUSTES PARA MÓVIL CORREGIDOS --- */
-@media (max-width: 768px) {
-    #biografia { flex-direction: column; text-align: center; padding-top: 80px; }
-    .bio-image-side { width: 100%; height: 350px; }
-    .bio-text-side { width: 100%; padding: 30px 20px; box-sizing: border-box; }
-    .bio-content p { text-align: center; }
-    h2 { font-size: 1.8rem; }
-
-    /* Ajuste de Galería para que el texto respire */
-    .gallery-scene { height: 550px; margin-bottom: 40px; } /* Más altura total */
-    .art-card img { max-width: 260px; max-height: 260px; }
-    
-    /* Bajamos la info técnica para que no choque con las flechas */
-    .art-card.active .art-info { bottom: -140px; } 
-
-    /* Flechas más abajo y separadas del texto */
-    .nav-btn { top: auto; bottom: -30px; } 
-    .nav-btn[onclick*="-1"] { left: 25% !important; }
-    .nav-btn[onclick*="1"] { right: 25% !important; }
-
-    #contacto { grid-template-columns: 1fr; padding: 40px 20px; text-align: center; }
-    .col-contacto h3 { display: block; margin: 0 auto 20px auto; }
-    .contact-link { justify-content: center; }
-    .map-container { max-width: 300px; margin: 15px auto 0 auto; }
-}
+        @media (max-width: 768px) {
+            #biografia { flex-direction: column; text-align: center; padding-top: 80px; }
+            .bio-image-side { width: 100%; height: 350px; }
+            .bio-text-side { width: 100%; padding: 30px 20px; box-sizing: border-box; }
+            .bio-content p { text-align: center; }
+            h2 { font-size: 1.8rem; }
+        
+            /* Ajuste de Galería para que el texto respire */
+            .gallery-scene { height: 550px; margin-bottom: 40px; } /* Más altura total */
+            .art-card img { max-width: 260px; max-height: 260px; }
+            
+            /* Bajamos la info técnica para que no choque con las flechas */
+            .art-card.active .art-info { bottom: -140px; } 
+        
+            /* Flechas más abajo y separadas del texto */
+            .nav-btn { top: auto; bottom: -30px; } 
+            .nav-btn[onclick*="-1"] { left: 25% !important; }
+            .nav-btn[onclick*="1"] { right: 25% !important; }
+        
+            #contacto { grid-template-columns: 1fr; padding: 40px 20px; text-align: center; }
+            .col-contacto h3 { display: block; margin: 0 auto 20px auto; }
+            .contact-link { justify-content: center; }
+            .map-container { max-width: 300px; margin: 15px auto 0 auto; }
+        }
     </style>
 </head>
 <body>
@@ -291,5 +289,6 @@
     </script>
 </body>
 </html>
+
 
 
